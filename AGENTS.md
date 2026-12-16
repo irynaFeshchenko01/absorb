@@ -22,10 +22,26 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - It MUST pass all AXE checks.
 - It MUST follow all WCAG AA minimums, including focus management, color contrast, and ARIA attributes.
 
+## Architecture
+
+- Follow [the architecture convention](specs/architecture.md) for all future features.
+- Organize features by page. Give each page its own `src/app/pages/<page-name>/`
+  directory using a kebab-case page name. Place the standalone page component
+  at its root and page-specific child components in its `components/` directory.
+- Compose each page from its own components and reusable shared UI. Keep
+  page-specific components private to their page. Move reusable UI to shared
+  before using it on another page.
+- Before creating any component, check `src/app/shared/components/` for a suitable
+  component to reuse. Place new reusable UI components there.
+- Pages may import shared components. Shared components must never depend
+  directly or indirectly on pages, including their types, services or state.
+- Place application-wide singleton services in `src/app/core/services/`.
+
 ## Components
 
-- For every new Angular component, run `npx ng generate component <component-name>`
-  with a kebab-case base name. Use the workspace generator so it adds the suffix.
+- Use standalone components and SCSS. From the workspace root, run
+  `npx ng generate component <destination>/<component-name>` with the destination
+  relative to `src/app` and a kebab-case base name. The generator adds the suffix.
 - Use `<component-name>-custom.component.ts`, `<component-name>-custom.component.html`,
   `<component-name>-custom.component.scss` and `<component-name>-custom.component.spec.ts`
   for generated and manually written files. Name the class `<PascalCaseName>CustomComponent`

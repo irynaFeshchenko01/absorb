@@ -1,0 +1,60 @@
+name: Pull request checks
+
+on:
+  pull_request:
+    branches: [master]
+    # GitHub reports a change of target branch as an edit.
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Feature PR validation
+    runs-on: ubuntu-latest
+    steps:
+      # Keep the required check present for every PR targeting master.
+      - name: Determine whether validation is required
+        id: scope
+        shell: bash
+        run: |
+          if [[ "$GITHUB_HEAD_REF" =~ ^feat/[^/]+$ ]]; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            echo "Outside feat/* scope. No tests or build required."
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.scope.outputs.required == 'true'
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        if: steps.scope.outputs.required == 'true'
+        with:
+          node-version: '24.22.1'
+          cache: npm
+
+      - name: Install locked dependencies
+        if: steps.scope.outputs.required == 'true'
+        run: npm ci
+
+      - name: Run all Angular tests
+        if: steps.scope.outputs.required == 'true'
+        id: tests
+        run: npm test -- --watch=false
+
+      - name: Build for production
+        if: steps.scope.outputs.required == 'true'
+        id: build
+        run: npm run build
+
+      - name: Verify required steps completed
+        if: always() && steps.scope.outputs.required != 'false'
+        env:
+          TEST_RESULT: ${{ steps.tests.outcome }}
+          BUILD_RESULT: ${{ steps.build.outcome }}
+        run: |
+          [[ "$TEST_RESULT" == success && "$BUILD_RESULT" == success ]]
