@@ -1,1 +1,31 @@
 # absorb
+A standalone Angular application with client-side routing and SCSS for global and component styles. New components use SCSS by default.
+
+## Local development
+
+Run `npm ci` from this directory, then `npm start` to serve the app at
+http://localhost:4200. The initial page is intentionally blank.
+
+## New components
+
+Run `npx ng generate component study-card` or `npx ng g c study-card`.
+The workspace generator creates `StudyCardCustomComponent` and uses
+`study-card-custom.component` as the base for the TypeScript, HTML, SCSS and
+`.spec.ts` files. Use the same convention for manually created components.
+
+## Spec-driven development
+
+1. **Define the behavior.** For a new feature, copy [the template](specs/template.md)
+   to `specs/NNN-short-name/spec.md` using the next available number. For a change
+   to an existing feature, update its spec first.
+2. **Resolve scope.** Write observable acceptance criteria with stable IDs.
+   Include relevant error and accessibility cases. Resolve questions that affect
+   behavior before coding and mark the spec Ready.
+3. **Implement and test.** Plan small tasks. Add a failing test for each new
+   behavior where practical, then implement it. Reference the criterion ID in
+   the test and record the test path or manual check in the spec.
+4. **Verify.** Run `npm test -- --watch=false` and `npm run build`. Complete any
+   manual checks and record the results. Mark the spec Done only when all
+   criteria pass. Keep spec, tests and code in the same change.
+
+See [the initial app shell](specs/001-app-shell/spec.md) for an example.
