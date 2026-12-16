@@ -1,0 +1,18 @@
+<div class="panel">
+  <input
+    hidden
+    #picker
+    type="file"
+    accept="application/pdf,image/png,image/jpeg"
+    [disabled]="disabled()"
+    (change)="choose(picker)"
+  />
+  <button type="button" [disabled]="disabled()" class="stack" (click)="picker.click()">
+    <span aria-hidden="true">↥</span>
+    {{ label() }}
+    <small>PDF, PNG, JPEG</small>
+  </button>
+  @if (invalid()) {
+    <p role="alert">{{ copy().unsupported }}</p>
+  }
+</div>

@@ -1,0 +1,15 @@
+<app-confirmation-dialog
+  [label]="label()"
+  [size]="size()"
+  [language]="language()"
+  [disabled]="disabled()"
+  [cancelLabel]="copy().cancel"
+  [confirmLabel]="copy().deletePalette"
+  (confirm)="confirm.emit()"
+  (cancel)="cancel.emit()"
+>
+  @if (fallback()) {
+    <p>{{ copy().switchTo }} {{ fallback() }}. {{ copy().keep }}</p>
+  }
+  <p>{{ copy().irreversible }}</p>
+</app-confirmation-dialog>

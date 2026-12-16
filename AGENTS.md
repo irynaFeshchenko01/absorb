@@ -41,8 +41,11 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 - Use standalone components and SCSS. From the workspace root, run
   `npx ng generate component <destination>/<component-name>` with the destination
-  relative to `src/app` and a kebab-case base name. The generator adds the suffix.
-- Use `<component-name>-custom.component.ts`, `<component-name>-custom.component.html`,
+  relative to `src/app` and a kebab-case base name.
+- Under `src/app/shared/components/`, use `<component-name>/<component-name>.component`
+  with `.ts`, `.html`, `.scss` and `.spec.ts` extensions, class `<PascalCaseName>Component`
+  and selector `app-<component-name>`.
+- Elsewhere use `<component-name>-custom.component.ts`, `<component-name>-custom.component.html`,
   `<component-name>-custom.component.scss` and `<component-name>-custom.component.spec.ts`
   for generated and manually written files. Name the class `<PascalCaseName>CustomComponent`
   (e.g. `study-card` becomes `StudyCardCustomComponent`).

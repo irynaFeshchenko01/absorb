@@ -1,0 +1,12 @@
+<div class="panel">
+  <span aria-hidden="true">✓</span>
+  <strong role="status">{{ label() }}</strong>
+  <button
+    type="button"
+    [disabled]="disabled()"
+    [attr.aria-label]="copy().dismiss"
+    (click)="action.emit()"
+  >
+    ×
+  </button>
+</div>

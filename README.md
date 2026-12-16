@@ -6,9 +6,19 @@ A standalone Angular application with client-side routing and SCSS for global an
 Run `npm ci` from this directory, then `npm start` to serve the app at
 http://localhost:4200. The initial page is intentionally blank.
 
+## Formatting
+
+Run `npm run format` to format TypeScript, SCSS and HTML under `src/`.
+Run `npm run format:check` to check the same files without changing them.
+Prettier uses the Angular parser for HTML templates.
+
 ## New components
 
-Run `npx ng generate component study-card` or `npx ng g c study-card`.
+For shared UI, `npx ng g c shared/components/action-button` creates
+`ActionButtonComponent` with selector `app-action-button` and file base
+`action-button.component`.
+
+For a page-specific component, run `npx ng g c pages/study/components/study-card`.
 The workspace generator creates `StudyCardCustomComponent` and uses
 `study-card-custom.component` as the base for the TypeScript, HTML, SCSS and
 `.spec.ts` files. Use the same convention for manually created components.

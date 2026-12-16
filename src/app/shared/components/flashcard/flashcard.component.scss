@@ -1,0 +1,14 @@
+@use '../control';
+button {
+  width: 100%;
+  min-height: calc(5 * var(--target));
+  align-content: space-evenly;
+}
+strong {
+  font-size: 1.35em;
+}
+button[aria-pressed='true'] {
+  background: #e1f3ff;
+  color: inherit;
+  border-color: #44678c;
+}

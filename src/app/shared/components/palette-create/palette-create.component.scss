@@ -1,0 +1,11 @@
+@use '../control';
+button {
+  padding-inline: var(--gap);
+}
+.preview {
+  display: inline-flex;
+}
+.remove {
+  padding: 0;
+  width: var(--target);
+}

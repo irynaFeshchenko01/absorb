@@ -1,0 +1,15 @@
+<label class="stack">
+  {{ label() }}
+  <input
+    #field
+    [type]="kind()"
+    [value]="value()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    (input)="value.set(field.value)"
+    [attr.aria-invalid]="!!error()"
+  />
+  @if (error()) {
+    <span role="alert">{{ error() }}</span>
+  }
+</label>

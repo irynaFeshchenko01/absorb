@@ -1,0 +1,4 @@
+<button type="button" [disabled]="disabled()" (click)="action.emit(itemId())">
+  {{ label() }}
+  <span aria-hidden="true">→</span>
+</button>

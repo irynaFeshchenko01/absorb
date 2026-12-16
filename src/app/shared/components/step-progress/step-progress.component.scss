@@ -1,0 +1,14 @@
+@use '../control';
+.track {
+  display: flex;
+  gap: min(0.4rem, calc(10% / var(--steps)));
+}
+span {
+  flex: 1;
+  background: #bedfee;
+  height: 0.45rem;
+  border-radius: 1rem;
+}
+.filled {
+  background: #2c447b;
+}

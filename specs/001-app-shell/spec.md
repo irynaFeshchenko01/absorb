@@ -17,11 +17,11 @@ Feature pages, navigation and application data.
 - AC-2 — The Angular build uses `src/styles.scss` and the root component
   references `src/app/app.scss`. The production build succeeds.
 - AC-3 — Generating a component without a style flag produces an SCSS stylesheet.
-- AC-4 — For every new component, use a kebab-case base name followed by
+- AC-4 — Outside `src/app/shared/components/`, use a kebab-case base name followed by
   `-custom.component.ts`, `-custom.component.html`, `-custom.component.scss` and
   `-custom.component.spec.ts`. Use the PascalCase base plus `CustomComponent`
   for the class. Both `ng generate component` and `ng g c` accept a bare name.
-  Existing components keep their names.
+  Shared UI follows [spec 003](../003-shared-components/spec.md#angular-boundaries).
 
 ## Open questions
 

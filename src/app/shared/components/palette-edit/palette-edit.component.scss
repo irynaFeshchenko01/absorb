@@ -1,0 +1,7 @@
+@use '../control';
+button {
+  padding-inline: var(--gap);
+}
+.remove {
+  margin-inline-start: auto;
+}

@@ -1,0 +1,45 @@
+<div class="panel">
+  <strong>{{ label() }}</strong>
+  <div role="group" class="row" [attr.aria-label]="copy().colors">
+    @for (color of groups(); track color.id) {
+      <button
+        type="button"
+        [disabled]="disabled()"
+        class="base"
+        [attr.aria-label]="color.label"
+        [attr.aria-pressed]="base()?.id === color.id"
+        [style.background-color]="color.hex"
+        (click)="base.set(color)"
+      ></button>
+    }
+  </div>
+  @if (base(); as group) {
+    <div class="row" role="group" [attr.aria-label]="copy().shade">
+      {{ group.label }}
+      @for (color of group.shades; track color.id) {
+        <button
+          type="button"
+          [disabled]="disabled()"
+          class="shade"
+          [attr.aria-label]="color.label"
+          [attr.aria-pressed]="shade()?.id === color.id"
+          [style.background-color]="color.hex"
+          (click)="shade.set(color)"
+        ></button>
+      }
+    </div>
+  }
+  <div class="actions">
+    <button type="button" [disabled]="disabled()" class="cancel" (click)="reset()">
+      {{ copy().cancel }}
+    </button>
+    <button
+      type="button"
+      class="primary confirm"
+      [disabled]="disabled() || !shade()"
+      (click)="submit()"
+    >
+      {{ copy().add }}
+    </button>
+  </div>
+</div>

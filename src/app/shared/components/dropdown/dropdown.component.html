@@ -1,0 +1,9 @@
+<label class="stack">
+  {{ label() }}
+  <select #field [disabled]="disabled()" (change)="value.set(field.value)">
+    <option value="" disabled [selected]="!hasSelection()">—</option>
+    @for (item of items(); track item.id) {
+      <option [value]="item.id" [selected]="value() === item.id">{{ item.label }}</option>
+    }
+  </select>
+</label>

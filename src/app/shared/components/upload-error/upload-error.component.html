@@ -1,0 +1,7 @@
+<div class="panel" role="alert">
+  <strong>{{ label() }}</strong>
+  <p>{{ description() }}</p>
+  <button type="button" [disabled]="disabled()" class="primary" (click)="action.emit()">
+    {{ actionLabel() || copy().retry }}
+  </button>
+</div>

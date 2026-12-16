@@ -1,0 +1,14 @@
+@use '../control';
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+}
+.swatch + .swatch {
+  margin-inline-start: -0.2rem;
+}
+.row strong {
+  flex: 1 1 4rem;
+}
+button {
+  padding-inline: var(--gap);
+}

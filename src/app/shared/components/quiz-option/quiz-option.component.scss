@@ -1,0 +1,20 @@
+@use '../control';
+button {
+  width: 100%;
+  text-align: start;
+  border-radius: 1rem;
+}
+button[data-state='selected'] {
+  background: #dff2ff;
+  color: inherit;
+  border-color: #375b92;
+}
+button[data-state='correct'] {
+  background: #135f52;
+}
+button[data-state='retry'] {
+  background: #813143;
+}
+span {
+  float: right;
+}

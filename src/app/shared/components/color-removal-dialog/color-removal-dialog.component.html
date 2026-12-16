@@ -1,0 +1,18 @@
+<app-confirmation-dialog
+  [label]="label()"
+  [size]="size()"
+  [language]="language()"
+  [disabled]="disabled()"
+  [cancelLabel]="copy().cancel"
+  [confirmLabel]="copy().removeColor"
+  (confirm)="confirm.emit()"
+  (cancel)="cancel.emit()"
+>
+  @if (color(); as swatch) {
+    <div class="row">
+      <span class="swatch" [style.background-color]="swatch.hex"></span>
+      {{ swatch.label }}
+    </div>
+  }
+  <p>{{ copy().pending }}</p>
+</app-confirmation-dialog>

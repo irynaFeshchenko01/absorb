@@ -1,0 +1,11 @@
+<button
+  type="button"
+  [disabled]="disabled()"
+  [class.primary]="variant() === 'primary'"
+  (click)="action.emit()"
+>
+  @if (icon()) {
+    <span aria-hidden="true">{{ icon() }}</span>
+  }
+  {{ label() }}
+</button>

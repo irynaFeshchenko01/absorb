@@ -1,0 +1,52 @@
+<div class="panel">
+  <strong>{{ label() }}</strong>
+  @for (p of items(); track p.id) {
+    <div class="row" [attr.aria-current]="p.id === activeId()">
+      <span class="preview">
+        @for (c of p.colors; track c.id) {
+          <span class="swatch" [style.background-color]="c.hex" [title]="c.label"></span>
+        }
+      </span>
+      <strong>{{ p.label }}</strong>
+      @if (p.id === activeId()) {
+        <span>{{ copy().active }}</span>
+      } @else {
+        <button
+          type="button"
+          [disabled]="disabled()"
+          class="apply"
+          [attr.aria-label]="copy().apply + ' ' + p.label"
+          (click)="action.emit({ kind: 'apply', id: p.id })"
+        >
+          {{ copy().apply }}
+        </button>
+      }
+    </div>
+    <div class="actions">
+      <button
+        type="button"
+        [disabled]="disabled()"
+        class="edit"
+        (click)="action.emit({ kind: 'edit', id: p.id })"
+      >
+        {{ copy().edit }} {{ p.label }}
+      </button>
+      <button
+        type="button"
+        [disabled]="disabled()"
+        class="delete"
+        (click)="action.emit({ kind: 'delete', id: p.id })"
+      >
+        {{ copy().delete }} {{ p.label }}
+      </button>
+    </div>
+  }
+  <button
+    type="button"
+    [disabled]="disabled()"
+    class="create primary"
+    (click)="action.emit({ kind: 'create' })"
+  >
+    + {{ copy().create }}
+  </button>
+</div>
