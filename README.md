@@ -29,3 +29,24 @@ The workspace generator creates `StudyCardCustomComponent` and uses
    criteria pass. Keep spec, tests and code in the same change.
 
 See [the initial app shell](specs/001-app-shell/spec.md) for an example.
+
+## Pull request checks
+
+[Feature PR validation](.github/workflows/pull-request-checks.yml) runs for PRs
+into `master`, including drafts. For a branch such as `feat/notes`, it runs
+`npm ci`, `npm test -- --watch=false` and `npm run build` in order. The
+`feat/*` pattern matches one nonempty segment. Other sources complete the
+scope check without installing dependencies, testing or building. Edits to
+the PR also trigger evaluation so retargeting to `master` is covered.
+
+### Enable merge enforcement once
+
+GitHub does not apply [the ruleset file](.github/rulesets/master-pr-checks.json)
+automatically. After the workflow is on `master` and the check has run, a
+repository administrator can import the JSON under **Settings → Rules →
+Rulesets → New ruleset → Import a ruleset**. Verify the target is `master`
+and the required GitHub Actions check is `Feature PR validation`. Save
+alongside existing rules. Reopen older PRs to populate missing checks.
+
+The rule also restricts direct updates to `master` without the required status.
+Verify merge behavior using the [PR check scenarios](specs/002-pull-request-checks/spec.md).
