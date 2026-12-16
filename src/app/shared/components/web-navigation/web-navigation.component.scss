@@ -1,0 +1,18 @@
+@use '../control';
+strong {
+  flex-basis: 100%;
+}
+button {
+  padding-inline: var(--gap);
+  flex: 1 1 auto;
+}
+span {
+  vertical-align: middle;
+  font-size: var(--icon);
+}
+nav {
+  display: grid;
+}
+button {
+  text-align: start;
+}

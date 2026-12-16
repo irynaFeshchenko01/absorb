@@ -1,0 +1,22 @@
+<button
+  type="button"
+  [disabled]="disabled()"
+  [attr.data-state]="state()"
+  [attr.aria-pressed]="state() !== 'default'"
+  (click)="action.emit(itemId())"
+>
+  {{ label() }}
+  <span aria-live="polite">
+    @switch (state()) {
+      @case ('correct') {
+        ✓ {{ copy().correct }}
+      }
+      @case ('retry') {
+        ↻ {{ copy().retry }}
+      }
+      @case ('selected') {
+        ✓
+      }
+    }
+  </span>
+</button>

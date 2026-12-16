@@ -1,0 +1,16 @@
+@use '../control';
+dialog {
+  border: none;
+  background: transparent;
+  color: inherit;
+  width: min(24rem, 95vw);
+  padding: 0;
+  max-height: 90dvh;
+  border-radius: 1.4rem;
+}
+dialog::backdrop {
+  background: #10133366;
+}
+button {
+  padding-inline: var(--gap);
+}

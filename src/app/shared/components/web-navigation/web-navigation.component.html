@@ -1,0 +1,15 @@
+<nav class="row" [attr.aria-label]="label()">
+  @for (item of items(); track item.id) {
+    <button
+      type="button"
+      [disabled]="disabled()"
+      [attr.aria-current]="item.id === value() ? 'page' : null"
+      (click)="value.set(item.id)"
+    >
+      @if (item.icon) {
+        <span aria-hidden="true">{{ item.icon }}</span>
+      }
+      {{ item.label }}
+    </button>
+  }
+</nav>

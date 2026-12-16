@@ -1,0 +1,12 @@
+@use '../control';
+input {
+  inline-size: var(--icon);
+  block-size: var(--icon);
+  margin: 0;
+}
+label {
+  min-height: var(--target);
+}
+span {
+  flex: 1;
+}

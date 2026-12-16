@@ -1,0 +1,16 @@
+<div role="group" class="row" [attr.aria-label]="label()">
+  <strong>{{ label() }}</strong>
+  @for (item of items(); track item.id) {
+    <button
+      type="button"
+      [disabled]="disabled()"
+      [attr.aria-pressed]="item.id === value()"
+      (click)="value.set(item.id)"
+    >
+      @if (item.icon) {
+        <span aria-hidden="true">{{ item.icon }}</span>
+      }
+      {{ item.label }}
+    </button>
+  }
+</div>

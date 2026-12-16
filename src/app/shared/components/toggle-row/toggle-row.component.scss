@@ -1,0 +1,35 @@
+@use '../control';
+input {
+  inline-size: var(--icon);
+  block-size: var(--icon);
+  margin: 0;
+}
+label {
+  min-height: var(--target);
+}
+span {
+  flex: 1;
+}
+input {
+  order: 1;
+  appearance: none;
+  inline-size: calc(var(--icon) * 1.8);
+  min-block-size: 0;
+  background: #536580;
+  border-radius: 2rem;
+  padding: 3px;
+}
+input::before {
+  content: '';
+  display: block;
+  background: white;
+  aspect-ratio: 1;
+  height: 100%;
+  border-radius: 50%;
+}
+input:checked {
+  background: #125f54;
+}
+input:checked::before {
+  margin-inline-start: auto;
+}

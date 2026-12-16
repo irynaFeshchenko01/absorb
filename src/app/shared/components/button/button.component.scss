@@ -1,0 +1,8 @@
+@use '../control';
+:host {
+  display: inline-block;
+}
+span {
+  font-size: var(--icon);
+  vertical-align: middle;
+}

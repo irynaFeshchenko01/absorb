@@ -1,0 +1,8 @@
+@use '../control';
+button {
+  padding-inline: var(--gap);
+}
+span {
+  vertical-align: middle;
+  margin-inline-end: var(--gap);
+}

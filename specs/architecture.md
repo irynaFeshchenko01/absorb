@@ -54,7 +54,10 @@ npx ng generate component pages/study/components/study-card
 
 Use standalone components and SCSS. Angular defaults to standalone in this
 project. Omit `standalone: true`. Follow [the component naming convention](001-app-shell/spec.md#acceptance-criteria)
-for generated and handwritten files. For example, `study-card` exports
+for generated and handwritten files. For [shared UI](003-shared-components/spec.md#angular-boundaries),
+`action-button` generates `action-button/action-button.component.ts`,
+`ActionButtonComponent` and `app-action-button`. Page components retain
+their existing naming convention. For example, `study-card` exports
 `StudyCardCustomComponent` and uses these filenames when present.
 
 - `study-card-custom.component.ts`

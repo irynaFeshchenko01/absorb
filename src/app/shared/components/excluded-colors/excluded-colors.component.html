@@ -1,0 +1,17 @@
+<div class="row" role="group" [attr.aria-label]="label()">
+  <strong>{{ label() }}</strong>
+  @for (color of colors(); track color.id) {
+    <button
+      type="button"
+      [disabled]="disabled()"
+      [attr.aria-pressed]="value().includes(color.id)"
+      (click)="toggle(color.id)"
+    >
+      <span aria-hidden="true" class="swatch" [style.background-color]="color.hex"></span>
+      {{ color.label }}
+      @if (value().includes(color.id)) {
+        ×
+      }
+    </button>
+  }
+</div>

@@ -1,0 +1,10 @@
+<button
+  type="button"
+  [disabled]="disabled()"
+  class="panel"
+  [attr.aria-pressed]="revealed()"
+  (click)="revealed.set(!revealed())"
+>
+  <strong aria-live="polite">{{ revealed() ? answer() : label() }}</strong>
+  <span>{{ revealed() ? copy().back : copy().reveal }}</span>
+</button>

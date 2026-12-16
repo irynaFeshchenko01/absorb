@@ -1,0 +1,16 @@
+<label class="row">
+  <input
+    type="checkbox"
+    role="switch"
+    #box
+    [disabled]="disabled()"
+    [checked]="checked()"
+    (change)="checked.set(box.checked)"
+  />
+  <span>
+    {{ label() }}
+    @if (description()) {
+      <p>{{ description() }}</p>
+    }
+  </span>
+</label>

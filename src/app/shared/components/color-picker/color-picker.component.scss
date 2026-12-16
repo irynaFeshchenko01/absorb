@@ -1,0 +1,13 @@
+@use '../control';
+.row button {
+  padding: 0;
+  width: var(--target);
+  background-image: none;
+}
+.row button[aria-pressed='true']::after {
+  content: '✓';
+  background: #131735;
+  color: white;
+  padding: 0.12rem 0.25rem;
+  border-radius: 50%;
+}

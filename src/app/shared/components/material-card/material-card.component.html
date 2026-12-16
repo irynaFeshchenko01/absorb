@@ -1,0 +1,6 @@
+<button type="button" [disabled]="disabled()" class="panel" (click)="action.emit(itemId())">
+  <strong>{{ label() }}</strong>
+  <span>{{ description() }}</span>
+  <progress max="100" [value]="percent()" [attr.aria-label]="label()"></progress>
+  <span>{{ percent() }}%</span>
+</button>

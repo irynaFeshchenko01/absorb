@@ -1,0 +1,20 @@
+@use '../control';
+div.panel {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+span {
+  background: #156756;
+  color: white;
+  text-align: center;
+  border-radius: 50%;
+  width: var(--icon);
+  line-height: var(--icon);
+}
+button {
+  padding: 0;
+  width: var(--target);
+  border: 0;
+  background: none;
+  font-size: 1.4rem;
+}

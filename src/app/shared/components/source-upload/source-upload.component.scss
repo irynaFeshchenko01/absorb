@@ -1,0 +1,13 @@
+@use '../control';
+button {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  border-radius: 1rem;
+}
+span {
+  font-size: calc(2 * var(--icon));
+}
+small {
+  font-weight: 400;
+}

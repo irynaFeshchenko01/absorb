@@ -1,0 +1,57 @@
+<div class="panel">
+  <strong>{{ label() }}</strong>
+  <app-text-field
+    [label]="copy().name"
+    [language]="language()"
+    [size]="size()"
+    [value]="draft().label"
+    [disabled]="disabled()"
+    (valueChange)="rename($event)"
+  />
+  <strong>{{ copy().colors }}</strong>
+  @for (color of draft().colors; track color.id) {
+    <div class="row preview">
+      <span class="swatch" [style.background-color]="color.hex"></span>
+      <button
+        type="button"
+        [disabled]="disabled()"
+        class="remove"
+        [attr.aria-label]="copy().remove + ' ' + color.label"
+        (click)="pending.set(color)"
+      >
+        ×
+      </button>
+    </div>
+  }
+  <button
+    type="button"
+    [disabled]="disabled()"
+    #addButton
+    class="add"
+    (click)="requestColor.emit()"
+  >
+    + {{ copy().add }}
+  </button>
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <div class="actions">
+    <button type="button" [disabled]="disabled()" class="cancel" (click)="reset()">
+      {{ copy().cancel }}
+    </button>
+    <button type="button" [disabled]="disabled()" class="primary save" (click)="save.emit(draft())">
+      {{ copy().saveNew }}
+    </button>
+  </div>
+</div>
+@if (pending(); as color) {
+  <app-color-removal-dialog
+    [color]="color"
+    [label]="copy().removePrompt"
+    [language]="language()"
+    [size]="size()"
+    [disabled]="disabled()"
+    (cancel)="pending.set(undefined)"
+    (confirm)="remove()"
+  />
+}

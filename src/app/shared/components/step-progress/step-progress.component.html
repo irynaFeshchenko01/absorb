@@ -1,0 +1,18 @@
+<div class="panel">
+  <strong>{{ label() }} {{ completed() }} {{ copy().of }} {{ total() }}</strong>
+  @if (steps().length) {
+    <div
+      class="track"
+      [style.--steps]="steps().length"
+      role="progressbar"
+      [attr.aria-label]="label()"
+      [attr.aria-valuenow]="completed()"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="total()"
+    >
+      @for (i of steps(); track i) {
+        <span [class.filled]="i < segments()"></span>
+      }
+    </div>
+  }
+</div>

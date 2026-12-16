@@ -1,0 +1,14 @@
+<label class="stack">
+  {{ label() }}
+  <input
+    #range
+    type="range"
+    [disabled]="disabled()"
+    [min]="min()"
+    [max]="max()"
+    [step]="step()"
+    [value]="value()"
+    (input)="value.set(range.valueAsNumber)"
+  />
+  <span aria-hidden="true">{{ range.value }}</span>
+</label>

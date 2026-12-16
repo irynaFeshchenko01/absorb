@@ -1,0 +1,22 @@
+<dialog #modal [attr.aria-label]="label()" (cancel)="dismiss($event)">
+  <div class="panel">
+    <strong>{{ label() }}</strong>
+    <ng-content />
+    @if (description()) {
+      <p>{{ description() }}</p>
+    }
+    <div class="actions">
+      <button type="button" class="cancel" autofocus (click)="cancel.emit()">
+        {{ cancelLabel() || copy().keepEditing }}
+      </button>
+      <button
+        type="button"
+        [disabled]="disabled()"
+        class="confirm primary"
+        (click)="confirm.emit()"
+      >
+        {{ confirmLabel() || copy().discard }}
+      </button>
+    </div>
+  </div>
+</dialog>
