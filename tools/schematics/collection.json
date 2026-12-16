@@ -1,0 +1,10 @@
+{
+  "schematics": {
+    "component": {
+      "aliases": ["c"],
+      "description": "Create an Angular component using Absorb naming.",
+      "factory": "./component.cjs",
+      "schema": "../../node_modules/@schematics/angular/component/schema.json"
+    }
+  }
+}
